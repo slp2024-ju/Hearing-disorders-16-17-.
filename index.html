@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pediatric Audiology · Special Needs · Detailed Summary</title>
+  <!-- Font Awesome (icons) & Google Font (clean, modern) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0e1219;
+      font-family: 'Inter', sans-serif;
+      color: #eef2f6;
+      padding: 2rem 1.5rem;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+      border-bottom: 2px solid #2c3a4b;
+      padding-bottom: 1.2rem;
+    }
+
+    .header h1 {
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: -0.5px;
+      background: linear-gradient(145deg, #b7d0e8, #8bb0d6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header h1 i {
+      background: #1f2a36;
+      padding: 10px;
+      border-radius: 16px;
+      color: #8bb0d6;
+      font-size: 1.8rem;
+      -webkit-text-fill-color: #8bb0d6;
+    }
+
+    .badge-lecture {
+      background: #1f2a36;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border: 1px solid #3e4f62;
+      color: #b7d0e8;
+    }
+
+    /* mind map card */
+    .mindmap-card {
+      background: #16202b;
+      border-radius: 28px;
+      padding: 1.8rem 2rem;
+      margin-bottom: 2.8rem;
+      border-left: 6px solid #6a8eb0;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    .mindmap-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.2rem 2rem;
+      margin-top: 0.5rem;
+    }
+
+    .mindmap-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #1e2a37;
+      padding: 0.6rem 1.6rem 0.6rem 1rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border: 1px solid #334456;
+      transition: 0.2s;
+    }
+
+    .mindmap-item i {
+      color: #7aa5c9;
+      font-size: 1.2rem;
+      width: 24px;
+      text-align: center;
+    }
+
+    .mindmap-item span {
+      color: #dbe5ef;
+    }
+
+    .mindmap-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: #b7d0e8;
+      margin-bottom: 0.8rem;
+    }
+
+    .mindmap-title i {
+      font-size: 1.6rem;
+      color: #7aa5c9;
+    }
+
+    /* main grid: two columns */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 1024px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* cards */
+    .section-card {
+      background: #141d27;
+      border-radius: 28px;
+      padding: 1.8rem 1.8rem 2rem;
+      margin-bottom: 2.2rem;
+      border: 1px solid #293a4b;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.4);
+      transition: 0.15s;
+    }
+
+    .section-card:hover {
+      border-color: #4a6a86;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #293a4b;
+      padding-bottom: 0.6rem;
+      color: #d4e2f0;
+    }
+
+    .section-title i {
+      color: #7aa5c9;
+      font-size: 1.8rem;
+      width: 2rem;
+    }
+
+    .subtitle {
+      font-weight: 600;
+      color: #aac1da;
+      margin: 1.2rem 0 0.6rem 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.1rem;
+    }
+
+    .subtitle i {
+      color: #6a8eb0;
+      font-size: 1rem;
+      width: 1.6rem;
+    }
+
+    .highlight-badge {
+      background: #1f2f3f;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #b0cbe5;
+      border: 1px solid #3d5770;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .term-box {
+      background: #0f1822;
+      border-radius: 16px;
+      padding: 0.8rem 1.2rem;
+      margin: 0.8rem 0 1rem 0;
+      border-left: 4px solid #5b7e9e;
+      font-size: 0.95rem;
+    }
+
+    .term-box strong {
+      color: #d4e2f0;
+      font-weight: 600;
+    }
+
+    .term-box i {
+      color: #8bb0d6;
+      margin-right: 8px;
+    }
+
+    /* ===== FIX: prevent word splitting and keep text intact ===== */
+    ul {
+      list-style: none;
+      padding-left: 0.2rem;
+      margin: 0;
+    }
+
+    ul li {
+      margin-bottom: 0.45rem;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      /* CRITICAL FIX: prevents any word from breaking across lines */
+      word-break: keep-all;
+      white-space: normal;
+      overflow-wrap: normal;
+      word-wrap: normal;
+      hyphens: none;
+    }
+
+    ul li i {
+      color: #6a8eb0;
+      width: 1.4rem;
+      font-size: 0.9rem;
+      margin-top: 0.2rem;
+      flex-shrink: 0;
+    }
+
+    /* nested lists */
+    ul ul {
+      margin-left: 1.8rem;
+      margin-top: 0.2rem;
+    }
+
+    ul ul li {
+      gap: 8px;
+      word-break: keep-all;
+    }
+
+    .bullet-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: #6a8eb0;
+      border-radius: 50%;
+      margin-right: 12px;
+      flex-shrink: 0;
+      margin-top: 0.6rem;
+    }
+
+    .key-point {
+      background: #0e1a26;
+      padding: 0.6rem 1rem;
+      border-radius: 14px;
+      margin: 0.6rem 0;
+      border: 1px solid #2b4053;
+      word-break: keep-all;
+    }
+
+    .key-point i {
+      color: #8bb0d6;
+      margin-right: 10px;
+    }
+
+    .arabic-note {
+      background: #1a2633;
+      border-radius: 14px;
+      padding: 0.6rem 1.2rem;
+      margin-top: 0.6rem;
+      color: #cbdae8;
+      font-size: 0.95rem;
+      border: 1px solid #31485e;
+      word-break: keep-all;
+    }
+
+    .arabic-note i {
+      color: #b7a88b;
+      margin-right: 12px;
+    }
+
+    .footer {
+      margin-top: 4rem;
+      text-align: center;
+      border-top: 1px solid #293a4b;
+      padding-top: 2rem;
+      font-weight: 300;
+      letter-spacing: 0.4px;
+      color: #8499b0;
+      font-size: 0.95rem;
+    }
+
+    .footer i {
+      color: #6a8eb0;
+      margin: 0 6px;
+    }
+
+    .footer strong {
+      color: #b7d0e8;
+      font-weight: 500;
+    }
+
+    .two-col-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem 1.2rem;
+    }
+
+    @media (max-width: 600px) {
+      .two-col-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    hr {
+      border: 1px solid #1f2f3f;
+      margin: 1.2rem 0;
+    }
+
+    .small-icon {
+      width: 1.2rem;
+      text-align: center;
+    }
+
+    .badge-pro {
+      background: #253544;
+      border-radius: 20px;
+      padding: 0.2rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #aac1da;
+      border: 1px solid #3f5a70;
+    }
+
+    /* ensure all text containers never split words */
+    p, li, div, span, strong, .section-card, .term-box, .arabic-note, .key-point {
+      word-break: keep-all;
+      white-space: normal;
+      overflow-wrap: normal;
+      word-wrap: normal;
+      hyphens: none;
+    }
+
+    /* extra spacing for readability */
+    .section-card p {
+      margin-bottom: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header -->
+  <div class="header">
+    <div>
+      <h1><i class="fas fa-ear-listen"></i> Pediatric Audiology <span style="font-weight:400; font-size:1.5rem; background: none; -webkit-text-fill-color: #b7d0e8;">·</span> Special Needs</h1>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px;">
+        <span class="badge-lecture"><i class="far fa-file-pdf" style="margin-right: 8px;"></i>Lecture 16 & 17</span>
+        <span class="badge-lecture"><i class="fas fa-child"></i> Infant · Child</span>
+      </div>
+    </div>
+    <div style="display: flex; gap: 12px;">
+      <span class="badge-pro"><i class="fas fa-brain"></i> 12 conditions</span>
+    </div>
+  </div>
+
+  <!-- MIND MAP -->
+  <div class="mindmap-card">
+    <div class="mindmap-title">
+      <i class="fas fa-sitemap"></i> 
+      <span>Mind map · key populations & protocols</span>
+    </div>
+    <div class="mindmap-grid">
+      <div class="mindmap-item"><i class="fas fa-deaf"></i> Severe–profound HL</div>
+      <div class="mindmap-item"><i class="fas fa-clock"></i> Developmental delay</div>
+      <div class="mindmap-item"><i class="fas fa-wheelchair"></i> Physical challenges</div>
+      <div class="mindmap-item"><i class="fas fa-puzzle-piece"></i> Autism spectrum</div>
+      <div class="mindmap-item"><i class="fas fa-bolt"></i> ADHD</div>
+      <div class="mindmap-item"><i class="fas fa-eye-slash"></i> Visual impairment</div>
+      <div class="mindmap-item"><i class="fas fa-hospital"></i> NICU graduates</div>
+      <div class="mindmap-item"><i class="fas fa-user-slash"></i> Functional HL</div>
+    </div>
+    <div style="margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 0.9rem; color: #b0cbe5;">
+      <span><i class="fas fa-arrow-right" style="color: #6a8eb0;"></i> VRA · CPA · BOA </span>
+      <span><i class="fas fa-arrow-right" style="color: #6a8eb0;"></i> Tactile / air‑puff conditioning</span>
+      <span><i class="fas fa-arrow-right" style="color: #6a8eb0;"></i> UCL · speech audiometry</span>
+    </div>
+  </div>
+
+  <!-- GRID -->
+  <div class="content-grid">
+
+    <!-- LEFT COLUMN -->
+    <div>
+
+      <!-- Severe to profound -->
+      <div class="section-card">
+        <div class="section-title"><i class="fas fa-ear-deaf"></i> Severe–profound hearing loss</div>
+        <ul>
+          <li><i class="fas fa-check-circle"></i> Typically developing children: same auditory test tasks as normal peers.</li>
+          <li><i class="fas fa-exclamation-triangle"></i> May not know how to attend to sound; extra conditioning trials needed.</li>
+          <li><i class="fas fa-arrow-up"></i> <strong>Critical</strong> – audiologist must be certain child hears before reinforcing (VRA) or “listen and drop” (CPA).</li>
+          <li><i class="fas fa-chart-line"></i> Begin with <strong>low-frequency</strong> stimuli (better residual hearing).</li>
+          <li><i class="fas fa-headphones"></i> Encourage earphones: higher intensity than soundfield.</li>
+          <li><i class="fas fa-hand"></i> <strong>Tactile conditioning</strong>: bone vibrator on hand/knee/mastoid → pair with auditory, then fade tactile.</li>
+        </ul>
+        <div class="term-box">
+          <i class="fas fa-gem"></i> <strong>VRA</strong> (Visual Reinforcement Audiometry) · <strong>CPA</strong> (Conditioned Play Audiometry) – key behavioural techniques.
+        </div>
+        <div class="arabic-note"><i class="fas fa-language"></i> <strong>شرح:</strong> الأطفال ذوو الفقدان العميق قد لا يسمعون، لذلك نبدأ بترددات منخفضة، ونستخدم التحفيز اللمسي (عظمة الاهتزاز) كمدخل للتدريب، ثم ندمجه مع الصوت.</div>
+        <div class="key-point"><i class="fas fa-lightbulb"></i> Tips: children tire quickly; creative reinforcers; parents advised about repeat visits.</div>
+      </div>
+
+      <!-- Developmental delay -->
+      <div class="section-card">
+        <div class="section-title"><i class="fas fa-brain"></i> Developmental delay</div>
+        <ul>
+          <li><i class="fas fa-dna"></i> Syndromes: many have structural ear deformities / middle ear disease.</li>
+          <li><i class="fas fa-stethoscope"></i> All children with developmental disability should be followed <strong>audiologically</strong> until ear‑specific info obtained.</li>
+          <li><i class="fas fa-sync-alt"></i> If progressive (CMV, CNS) or fluctuating (Down syndrome) → regular monitoring.</li>
+          <li><i class="fas fa-clock"></i> <strong>Cognitive age</strong> determines protocol: BOA / VRA / CPA.</li>
+          <li><i class="fas fa-chair"></i> Positioning: neurologic disorders → need stabilisation, centered, optimal range of motion.</li>
+          <li><i class="fas fa-hourglass-half"></i> Timing: absence of response ≠ no hearing; fatigue & habituation faster.</li>
+          <li><i class="fas fa-wind"></i> Special: <strong>air‑puff audiometry</strong> – paired with auditory stimulus, evokes blink/head turn.</li>
+        </ul>
+        <div class="arabic-note"><i class="fas fa-language"></i> <strong>شرح:</strong> العمر المعرفي (ليس الزمني) هو الأساس لاختيار الاختبار. الأطفال ذوو الإعاقات العصبية يحتاجون وضعية مريحة، وقد يستجيبون بطريقة مختلفة. اختبار النفخ الهوائي مفيد.</div>
+      </div>
+
+      <!-- Physical challenges -->
+      <div class="section-card">
+        <div class="section-title"><i class="fas fa-wheelchair"></i> Physical challenges</div>
+        <ul>
+          <li><i class="fas fa-people-arrows"></i> Cerebral palsy / motor delays: eye blink can signal hearing.</li>
+          <li><i class="fas fa-clipboard-list"></i> Speech audiometry: <strong>closed‑set</strong> lists recommended.</li>
+          <li><i class="fas fa-hand-sparkles"></i> Adapt positioning and response mode (e.g., blink, switch).</li>
+        </ul>
+        <div class="term-box"><i class="fas fa-microphone"></i> closed‑set speech tests: easier for children with motor impairment.</div>
+      </div>
+
+      <!-- Autism Spectrum -->
+      <div class="section-card">
+        <div class="section-title"><i class="fas fa-puzzle-piece"></i> Autism spectrum disorder</div>
+        <ul>
+          <li><i class="fas fa-wave-square"></i> Often normal hearing, but <strong>inattentive</strong> to auditory stimuli.</li>
+          <li><i class="fas fa-hand-paper"></i> Tactile stimulation may be aversive → limit touching.</li>
+          <li><i class="fas fa-running"></i> May walk away; use strong wooden highchair.</li>
+          <li><i class="fas fa-volume-off"></i> “Tune out” voices → avoid speech stimuli if possible.</li>
+          <li><i class="fas fa-volume-up"></i> Sensitive to loud sounds; obtain <strong>UCL</strong> (Uncomfortable Loudness) after other tests.</li>
+          <li><i class="fas fa-baby"></i> Distress to baby crying ≠ auditory problem; demonstrate with toys.</li>
+        </ul>
+        <div class="arabic-note"><i class="fas fa-language"></i> <strong>شرح:</strong> أطفال التوحد قد لا يستجيبون للصوت لأنهم “يتجاهلون” الأصوات، وليس بسبب فقدان سمعي. قياس عتبة الإزعاج (UCL) يساعد في التفريق.</div>
+      </div>
+
+      <!-- ADHD -->
+      <div class="section-card">
+        <div class="section-title"><i class="fas fa-bolt"></i> Attention deficit / hyperactivity</div>
+        <ul>
+          <li><i class="fas fa-battery-three-quarters"></i> High energy, difficulty attending/sitting still.</li>
+          <li><i class="fas fa-comment-dots"></i> Frequent talking/interrupting.</li>
+          <li><i class="fas fa-couch"></i> Test room carefully organised; frequent breaks.</li>
+        </ul>
+      </div>
+
+    </div> <!-- left col end -->
+
+    <!-- RIGHT COLUMN -->
+    <div>
+
+      <!-- Visual impairment -->
+      <div class="section-card">
+        <div class="section-title"><i class="fas fa-eye-slash"></i> Visual impairment</div>
+        <ul>
+          <li><i class="fas fa-arrows-alt"></i> Move child closer to reinforcer (or vice versa).</li>
+          <li><i class="fas fa-lightbulb"></i> Darken room + bright flashlight near face.</li>
+          <li><i class="fas fa-bone"></i> Bone vibrator as reinforcer.</li>
+          <li><i class="fas fa-wind"></i> Air‑puff technique can be used.</li>
+          <li><i class="fas fa-toy"></i> Play audiometry: toys that require <strong>minimal manipulation</strong>.</li>
+        </ul>
+        <div class="arabic-note"><i class="fas fa-language"></i> <strong>شرح:</strong> ضعف البصر يتطلب تقريب المعزز أو استخدام إشارات لمسية/ضوئية بديلة.</div>
+      </div>
+
+      <!-- NICU -->
+      <div class="section-card">
+        <div class="section-title"><i class="fas fa-hospital-user"></i> NICU graduates</div>
+        <ul>
+          <li><i class="fas fa-percent"></i> 35% may have hearing loss → critical testing.</li>
+          <li><i class="fas fa-clock"></i> Delay until stable; but if long hospital stay, test early to avoid auditory deprivation.</li>
+          <li><i class="fas fa-waveform"></i> ABR & OAE first, but <strong>behavioural</strong> testing also.</li>
+          <li><i class="fas fa-volume-mute"></i> Noisy environment → may not attend to sound; monitor noise levels.</li>
+          <li><i class="fas fa-child"></i> May function like developmental delay; air‑puff audiometry possible.</li>
+        </ul>
+        <div class="term-box"><i class="fas fa-microscope"></i> ABR (Auditory Brainstem Response) · OAE (Otoacoustic Emissions) – objective measures.</div>
+      </div>
+
+      <!-- Functional hearing loss -->
+      <div class="section-card">
+        <div class="section-title"><i class="fas fa-user-slash"></i> Functional hearing loss</div>
+        <ul>
+          <li><i class="fas fa-child"></i> Age 8–12 years; exaggerates thresholds (malingering).</li>
+          <li><i class="fas fa-search"></i> Suspect if:
+            <ul>
+              <li><i class="fas fa-circle" style="font-size: 0.4rem; color: #6a8eb0;"></i> Results don’t match communication ability</li>
+              <li><i class="fas fa-circle" style="font-size: 0.4rem; color: #6a8eb0;"></i> SRT <span style="color:#b0cbe5;">≠</span> pure‑tone thresholds</li>
+              <li><i class="fas fa-circle" style="font-size: 0.4rem; color: #6a8eb0;"></i> Unusual speech responses (e.g., half word)</li>
+              <li><i class="fas fa-circle" style="font-size: 0.4rem; color: #6a8eb0;"></i> Not repeatable; unmasked bone conduction asymmetry</li>
+            </ul>
+          </li>
+          <li><i class="fas fa-tools"></i> Strategies:
+            <ul>
+              <li><i class="fas fa-circle" style="font-size: 0.4rem; color: #6a8eb0;"></i> Reinstruct; suggest equipment problem</li>
+              <li><i class="fas fa-circle" style="font-size: 0.4rem; color: #6a8eb0;"></i> “Count the beeps” (1,2,3) – start at admitted level, then lower.</li>
+              <li><i class="fas fa-circle" style="font-size: 0.4rem; color: #6a8eb0;"></i> Eye‑contact presentation.</li>
+            </ul>
+          </li>
+          <li><i class="fas fa-heart"></i> After diagnosis: tell child hearing is normal; discuss stress with parents.</li>
+        </ul>
+        <div class="arabic-note"><i class="fas fa-language"></i> <strong>شرح:</strong> فقدان سمع وظيفي (ادعائي) يظهر عادةً بعمر 8-12 سنة. نستخدم تقنيات مثل “عد النغمات” لكشف العتبات الحقيقية.</div>
+      </div>
+
+      <!-- Additional general tips / summary -->
+      <div class="section-card" style="border-left: 6px solid #5b7e9e;">
+        <div class="section-title" style="font-size: 1.2rem;"><i class="fas fa-toolbox"></i> Key clinical pearls</div>
+        <div class="two-col-list">
+          <div><i class="fas fa-check-circle" style="color: #6a8eb0;"></i> Cognitive age > chronological age</div>
+          <div><i class="fas fa-check-circle" style="color: #6a8eb0;"></i> VRA / CPA / BOA selection</div>
+          <div><i class="fas fa-check-circle" style="color: #6a8eb0;"></i> Tactile & air‑puff conditioning</div>
+          <div><i class="fas fa-check-circle" style="color: #6a8eb0;"></i> UCL for sound tolerance</div>
+          <div><i class="fas fa-check-circle" style="color: #6a8eb0;"></i> Closed‑set speech materials</div>
+          <div><i class="fas fa-check-circle" style="color: #6a8eb0;"></i> Monitor NICU noise environment</div>
+        </div>
+        <hr>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; font-size: 0.9rem;">
+          <span class="highlight-badge"><i class="far fa-clock"></i> Patience & repetition</span>
+          <span class="highlight-badge"><i class="fas fa-child"></i> Individualised positioning</span>
+          <span class="highlight-badge"><i class="fas fa-comment"></i> Parental counselling</span>
+        </div>
+        <div class="term-box" style="margin-top: 1rem;">
+          <i class="fas fa-quote-left"></i> “By appropriately controlling the test environment and using the appropriate test protocols, almost any child can be tested using behavioral techniques.”
+        </div>
+      </div>
+
+    </div> <!-- right col end -->
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <i class="fas fa-microchip"></i> Designed with precision for audiology students · 
+    <i class="fas fa-notes-medical"></i> All key terms & protocols covered · 
+    <i class="fas fa-crown"></i> <strong>Designed by Masa Al-Mahasneh</strong> 
+    <i class="fas fa-star" style="color: #b7a88b; margin-left: 6px;"></i>
+  </div>
+</div>
+</body>
+</html>
